@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Velora · Atendimento e campanhas, em ordem</title>
+  <meta name="description" content="Caixa de atendimento com filas, campanhas, chatbot, copiloto de IA e relatórios na API oficial do WhatsApp Business. Teste grátis por 7 dias.">
+  <link rel="canonical" href="%VITE_SITE_URL%/">
+  <meta name="theme-color" content="#09090A">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Velora">
+  <meta property="og:title" content="Velora · Seu atendimento, em ordem">
+  <meta property="og:description" content="Atendimento com filas, campanhas, chatbot, copiloto de IA e relatórios na API oficial do WhatsApp Business. Teste grátis por 7 dias.">
+  <meta property="og:url" content="%VITE_SITE_URL%/">
+  <meta property="og:image" content="%VITE_SITE_URL%/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    document.documentElement.classList.add("js");
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("motion");
+      window.__introFallback = setTimeout(function () { document.documentElement.classList.add("motion-ready", "intro-done"); }, 3500);
+    }
+  </script>
+  <link rel="stylesheet" href="/src/styles/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <div class="preloader" data-preloader aria-hidden="true">
+    <svg class="preloader__symbol" viewBox="0 0 34 32" fill="none" stroke-linecap="round"><g class="logo__symbol"><path d="M6.6 7.4 L13.9 23.9" stroke-width="5"/><path d="M17.9 24.4 L25.21 7.95" stroke-width="2.6"/><path d="M21.6 24.4 L26.55 13.25" stroke-width="2.6" stroke-opacity=".62"/><path d="M25.3 24.4 L27.90 18.55" stroke-width="2.6" stroke-opacity=".34"/></g></svg>
+    <span class="preloader__count"><span data-preloader-count>0</span>%</span>
+  </div>
+  <div class="cursor" data-cursor aria-hidden="true"><span class="cursor__label" data-cursor-label></span></div>
+  <div class="grain" aria-hidden="true"></div>
+  <canvas class="stage3d" data-swarm aria-hidden="true"></canvas>
+
+  <header class="site-header" data-header>
+    <div class="container site-header__inner">
+      <a class="logo" href="#topo" aria-label="Velora, voltar ao início"><svg class="logo__svg " viewBox="0 0 112 32" fill="none" stroke-linecap="round" aria-hidden="true"><g class="logo__symbol"><path d="M6.6 7.4 L13.9 23.9" stroke-width="5"/><path d="M17.9 24.4 L25.21 7.95" stroke-width="2.6"/><path d="M21.6 24.4 L26.55 13.25" stroke-width="2.6" stroke-opacity=".62"/><path d="M25.3 24.4 L27.90 18.55" stroke-width="2.6" stroke-opacity=".34"/></g><g class="logo__word" transform="translate(36.5 4.7) scale(.86)" stroke-width="2.7" stroke-linejoin="round"><path d="M2 10 L7.6 24 L13.2 10"/><path d="M18.3 17 H30.4 A6.6 6.6 0 1 0 28.9 21.6"/><path d="M36.4 3 V24"/><circle cx="48.6" cy="17" r="6.9"/><path d="M61.4 10 V24 M61.4 16.6 A6.6 6.6 0 0 1 68 10"/><circle cx="77" cy="17" r="6.9"/><path d="M83.9 10 V24"/></g></svg></a>
+
+      <nav class="nav" aria-label="Principal">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="#produto">Produto</a></li>
+          <li><a class="nav__link" href="#como-funciona">Como funciona</a></li>
+          <li><a class="nav__link" href="#planos">Planos</a></li>
+          <li><a class="nav__link" href="#duvidas">Dúvidas</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__actions">
+        <a class="btn btn--primary btn--sm" href="%VITE_SIGNUP_URL%" data-cta>Teste grátis</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-mobile" data-menu-toggle>
+          <span class="visually-hidden">Abrir menu</span>
+          <span class="menu-toggle__bars" aria-hidden="true"><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+    <div class="menu-mobile t-dropdown" id="menu-mobile" data-origin="top-right" data-menu hidden>
+      <ul>
+        <li><a href="#produto">Produto</a></li>
+        <li><a href="#como-funciona">Como funciona</a></li>
+        <li><a href="#planos">Planos</a></li>
+        <li><a href="#duvidas">Dúvidas</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- 1. HERO -->
+    <section class="hero" id="topo" aria-labelledby="hero-title" data-hero-section>
+      <div class="hero__shade" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <p class="eyebrow hero__eyebrow" data-hero="eyebrow">Atendimento e campanhas na API oficial do WhatsApp Business</p>
+        <h1 class="hero__title" id="hero-title" data-hero="title">Seu atendimento, <em>em&nbsp;ordem.</em></h1>
+        <div class="hero__row">
+          <p class="hero__lead" data-hero="lead">Uma plataforma para sua equipe atender, vender e não deixar nenhuma conversa para trás.</p>
+          <div class="hero__cta" data-hero="cta">
+            <span class="magnet" data-magnetic>
+              <a class="btn btn--primary btn--lg" href="%VITE_SIGNUP_URL%" data-cta>
+                Começar teste grátis
+                <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg>
+              </a>
+            </span>
+            <p class="hero__note">7 dias grátis, sem cartão de crédito.</p>
+          </div>
+        </div>
+      </div>
+      <p class="hero__hint" data-hero="hint" aria-hidden="true"><span class="hero__hint-line"></span><span class="hero__hint-fine">Passe o mouse nas mensagens</span><span class="hero__hint-touch">Toque nas mensagens</span></p>
+    </section>
+
+    <!-- MANIFESTO -->
+    <section class="manifesto" aria-label="O que é a Velora">
+      <div class="container">
+        <p class="manifesto__text" data-manifesto>Filas por departamento, campanhas, chatbot, copiloto de IA e relatórios. <span>Tudo em um só lugar, no número oficial da sua empresa.</span></p>
+      </div>
+    </section>
+
+    <!-- REVELAÇÃO DO PRODUTO -->
+    <section class="reveal" aria-labelledby="reveal-title" data-reveal-section>
+      <div class="container reveal__head">
+        <p class="eyebrow">A plataforma</p>
+        <h2 class="reveal__title" id="reveal-title" data-lines>Todas as conversas da empresa em uma tela.</h2>
+      </div>
+      <div class="container container--wide reveal__stage">
+        <figure class="reveal__figure" data-reveal-fig data-cursor-text="Ao vivo">
+          <div class="app app--inbox" role="img" aria-label="Demonstração da caixa de entrada da Velora: novas conversas chegam e são distribuídas para as filas de Vendas, Suporte e Financeiro, cada uma com um atendente responsável.">
+            <div class="app__bar" aria-hidden="true">
+              <span class="app__title">Caixa de entrada</span>
+              <span class="app__status"><i></i>Online</span>
+            </div>
+            <div class="inbox" aria-hidden="true">
+              <aside class="inbox__rail">
+                <p class="inbox__label">Filas</p>
+                <ul class="inbox__queues">
+                  <li class="is-active"><span>Todas</span><b class="t-subtle-number" data-count="all">12</b></li>
+                  <li><span><i class="dot dot--vendas"></i>Vendas</span><b class="t-subtle-number" data-count="vendas">5</b></li>
+                  <li><span><i class="dot dot--suporte"></i>Suporte</span><b class="t-subtle-number" data-count="suporte">4</b></li>
+                  <li><span><i class="dot dot--fin"></i>Financeiro</span><b class="t-subtle-number" data-count="financeiro">3</b></li>
+                </ul>
+                <p class="inbox__label">Equipe</p>
+                <ul class="inbox__team">
+                  <li><b class="av av--a">AN</b>Ana<span class="presence"></span></li>
+                  <li><b class="av av--b">BR</b>Bruno<span class="presence"></span></li>
+                  <li><b class="av av--c">CA</b>Carla<span class="presence"></span></li>
+                  <li><b class="av av--d">DI</b>Diego<span class="presence presence--away"></span></li>
+                </ul>
+              </aside>
+
+              <div class="inbox__list" data-inbox-list>
+                <div class="row is-open" data-q="vendas">
+                  <b class="av av--cust">MR</b>
+                  <span class="row__body"><span class="row__name">Mariana R.</span><span class="row__msg">oi, tem preço do kit presente?</span></span>
+                  <span class="row__meta"><span class="tag tag--vendas">Vendas</span><b class="av av--xs av--a" title="Ana">AN</b></span>
+                </div>
+                <div class="row" data-q="suporte">
+                  <b class="av av--cust">PL</b>
+                  <span class="row__body"><span class="row__name">Pedro L.</span><span class="row__msg">meu pedido ainda não chegou</span></span>
+                  <span class="row__meta"><span class="tag tag--suporte">Suporte</span><b class="av av--xs av--c">CA</b></span>
+                </div>
+                <div class="row" data-q="financeiro">
+                  <b class="av av--cust">TA</b>
+                  <span class="row__body"><span class="row__name">Thiago A.</span><span class="row__msg">preciso da 2ª via do boleto</span></span>
+                  <span class="row__meta"><span class="tag tag--fin">Financeiro</span><b class="av av--xs av--d">DI</b></span>
+                </div>
+                <div class="row" data-q="vendas">
+                  <b class="av av--cust">JP</b>
+                  <span class="row__body"><span class="row__name">João P.</span><span class="row__msg">ainda tem o tamanho M?</span></span>
+                  <span class="row__meta"><span class="tag tag--vendas">Vendas</span><b class="av av--xs av--b">BR</b></span>
+                </div>
+                <div class="row" data-q="suporte">
+                  <b class="av av--cust">BT</b>
+                  <span class="row__body"><span class="row__name">Bia T.</span><span class="row__msg">obrigada pelo atendimento!</span></span>
+                  <span class="row__meta"><span class="tag tag--suporte">Suporte</span><b class="av av--xs av--c">CA</b></span>
+                </div>
+              </div>
+
+              <div class="inbox__chat">
+                <div class="chat__head"><b class="av av--cust">MR</b><span><b>Mariana R.</b><small>Vendas · atendida por Ana</small></span></div>
+                <div class="chat__body">
+                  <p class="msg msg--in">oi, tem preço do kit presente?</p>
+                  <p class="msg msg--out">Oi, Mariana! O kit sai por R$ 189,90. Quer que eu te mande o link para finalizar?</p>
+                  <p class="msg msg--in">quero sim 🙌</p>
+                  <p class="msg msg--typing"><i></i><i></i><i></i></p>
+                </div>
+                <div class="chat__composer"><span>Escreva uma mensagem…</span><b class="chip-ai">Sugerir resposta</b></div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="demo-caption">Exemplo ilustrativo da plataforma</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2. O PROBLEMA: assinatura caos → ordem -->
+    <section class="chaos" id="problema" aria-labelledby="chaos-title" data-chaos>
+      <div class="chaos__stage container container--wide">
+        <div class="chaos__copy">
+          <p class="eyebrow chaos__eyebrow" data-chaos-eb><span>O problema</span><span class="chaos__eb-b" aria-hidden="true">A solução</span></p>
+          <h2 class="chaos__title chaos__line chaos__line--a" id="chaos-title" data-chaos-a>Vender e atender sem ferramenta é&nbsp;isso.</h2>
+          <p class="chaos__title chaos__line chaos__line--b" data-chaos-b>Com a Velora, é&nbsp;isso.</p>
+          <ul class="chaos__pains" data-chaos-pains>
+            <li>Cliente esperando horas porque ninguém sabe quem deveria responder.</li>
+            <li>Vários atendentes dividindo o mesmo celular.</li>
+            <li>Promoção mandada em lista de transmissão, sem saber quem leu ou respondeu.</li>
+          </ul>
+          <p class="chaos__resolve" data-chaos-resolve>Cada conversa entra na fila certa e ganha um responsável. Nada se perde, ninguém responde duas vezes.</p>
+        </div>
+
+        <div class="chaos__board" data-chaos-board role="img" aria-label="Ilustração: mensagens soltas e acumuladas se organizam em três filas, Vendas, Suporte e Financeiro, cada conversa com um atendente.">
+          <div class="queue" aria-hidden="true">
+            <p class="queue__head" data-queue-head><i class="dot dot--vendas"></i>Vendas</p>
+            <ul class="queue__list">
+              <li class="bub" data-cx="16" data-cy="12" data-cr="-8">
+                <span class="bub__chaos">oi, tem preço?? <i>3</i></span>
+                <span class="bub__order"><b class="av av--cust">MR</b><span class="bub__txt"><b>Mariana R.</b><span>oi, tem preço??</span></span><b class="av av--xs av--a">AN</b></span>
+              </li>
+              <li class="bub" data-cx="64" data-cy="8" data-cr="5">
+                <span class="bub__chaos">ainda tem o tamanho M? <small>há 2h</small></span>
+                <span class="bub__order"><b class="av av--cust">JP</b><span class="bub__txt"><b>João P.</b><span>ainda tem o tamanho M?</span></span><b class="av av--xs av--a">AN</b></span>
+              </li>
+              <li class="bub bub--x" data-cx="42" data-cy="30" data-cr="-3">
+                <span class="bub__chaos">faz entrega hoje? <i>2</i></span>
+                <span class="bub__order"><b class="av av--cust">CS</b><span class="bub__txt"><b>Carla S.</b><span>faz entrega hoje?</span></span><b class="av av--xs av--b">BR</b></span>
+              </li>
+              <li class="bub bub--x" data-cx="86" data-cy="28" data-cr="9">
+                <span class="bub__chaos">manda o pix</span>
+                <span class="bub__order"><b class="av av--cust">RM</b><span class="bub__txt"><b>Rafa M.</b><span>manda o pix</span></span><b class="av av--xs av--b">BR</b></span>
+              </li>
+            </ul>
+          </div>
+          <div class="queue" aria-hidden="true">
+            <p class="queue__head" data-queue-head><i class="dot dot--suporte"></i>Suporte</p>
+            <ul class="queue__list">
+              <li class="bub" data-cx="12" data-cy="48" data-cr="6">
+                <span class="bub__chaos">meu pedido não chegou <i>5</i></span>
+                <span class="bub__order"><b class="av av--cust">PL</b><span class="bub__txt"><b>Pedro L.</b><span>meu pedido não chegou</span></span><b class="av av--xs av--c">CA</b></span>
+              </li>
+              <li class="bub" data-cx="58" data-cy="46" data-cr="-10">
+                <span class="bub__chaos">alguém aí??? <small>há 3h</small></span>
+                <span class="bub__order"><b class="av av--cust">BT</b><span class="bub__txt"><b>Bia T.</b><span>alguém aí???</span></span><b class="av av--xs av--c">CA</b></span>
+              </li>
+              <li class="bub bub--x" data-cx="30" data-cy="64" data-cr="4">
+                <span class="bub__chaos">quero trocar o produto</span>
+                <span class="bub__order"><b class="av av--cust">LF</b><span class="bub__txt"><b>Lucas F.</b><span>quero trocar o produto</span></span><b class="av av--xs av--c">CA</b></span>
+              </li>
+              <li class="bub bub--x" data-cx="80" data-cy="60" data-cr="-6">
+                <span class="bub__chaos">não consigo acessar <i>2</i></span>
+                <span class="bub__order"><b class="av av--cust">IV</b><span class="bub__txt"><b>Ivone</b><span>não consigo acessar</span></span><b class="av av--xs av--c">CA</b></span>
+              </li>
+            </ul>
+          </div>
+          <div class="queue" aria-hidden="true">
+            <p class="queue__head" data-queue-head><i class="dot dot--fin"></i>Financeiro</p>
+            <ul class="queue__list">
+              <li class="bub" data-cx="22" data-cy="86" data-cr="-4">
+                <span class="bub__chaos">2ª via do boleto, por favor <i>4</i></span>
+                <span class="bub__order"><b class="av av--cust">TA</b><span class="bub__txt"><b>Thiago A.</b><span>2ª via do boleto, por favor</span></span><b class="av av--xs av--d">DI</b></span>
+              </li>
+              <li class="bub" data-cx="68" data-cy="80" data-cr="7">
+                <span class="bub__chaos">paguei, cadê a nota? <small>ontem</small></span>
+                <span class="bub__order"><b class="av av--cust">AC</b><span class="bub__txt"><b>Ana C.</b><span>paguei, cadê a nota?</span></span><b class="av av--xs av--d">DI</b></span>
+              </li>
+              <li class="bub bub--x" data-cx="46" data-cy="94" data-cr="-7">
+                <span class="bub__chaos">dá pra parcelar?</span>
+                <span class="bub__order"><b class="av av--cust">SG</b><span class="bub__txt"><b>Sérgio</b><span>dá pra parcelar?</span></span><b class="av av--xs av--d">DI</b></span>
+              </li>
+              <li class="bub bub--x" data-cx="88" data-cy="92" data-cr="3">
+                <span class="bub__chaos">cobraram duas vezes <i>3</i></span>
+                <span class="bub__order"><b class="av av--cust">JU</b><span class="bub__txt"><b>Júlia</b><span>cobraram duas vezes</span></span><b class="av av--xs av--d">DI</b></span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LETREIRO -->
+    <div class="marquee" aria-hidden="true" data-marquee>
+      <div class="marquee__row" data-marquee-row="1"><div class="marquee__track"><span>Atendimento</span><i></i><span>Campanhas</span><i></i><span>Chatbot</span><i></i><span>Copiloto de IA</span><i></i><span>Relatórios</span><i></i></div></div>
+      <div class="marquee__row marquee__row--outline" data-marquee-row="-1"><div class="marquee__track"><span>Filas</span><i></i><span>Departamentos</span><i></i><span>Automações</span><i></i><span>Disparos</span><i></i><span>Indicadores</span><i></i></div></div>
+    </div>
+
+    <!-- 3. PILARES -->
+    <div id="produto" class="pillars" data-pillars>
+      <section class="pillar pillar--light" aria-labelledby="p1-title" data-demo="atendimento">
+        <div class="container pillar__grid">
+          <div class="pillar__copy">
+            <p class="pillar__index">01 · Atendimento <span class="pillar__plan">Planos Atendimento e Gestão</span></p>
+            <h2 class="pillar__title" data-lines id="p1-title">Cada conversa na fila certa, com um responsável.</h2>
+            <p class="pillar__lead">Um único número para a empresa toda. As conversas são distribuídas entre departamentos e atendentes, e todo mundo vê o que já foi respondido.</p>
+            <ul class="pillar__points">
+              <li>Filas por departamento: Vendas, Suporte, Financeiro ou as que você criar</li>
+              <li>Distribuição automática por rodízio ou para quem está menos ocupado</li>
+              <li>Histórico completo de cada cliente, em uma tela só</li>
+            </ul>
+          </div>
+          <figure class="pillar__demo">
+            <div class="app app--route" data-cursor-text="Demo" role="img" aria-label="Demonstração: conversas chegam na entrada e são encaminhadas para as filas de Vendas, Suporte e Financeiro, cada uma para um atendente." data-route>
+              <div class="app__bar" aria-hidden="true"><span class="app__title">Distribuição automática</span><span class="app__status"><i></i>Ativa</span></div>
+              <div class="route" aria-hidden="true">
+                <div class="route__in">
+                  <p class="route__label">Entrada</p>
+                  <div class="route__slot" data-route-entry><span>Aguardando novas conversas</span></div>
+                </div>
+                <div class="route__lanes">
+                  <div class="lane"><p class="lane__head"><i class="dot dot--vendas"></i>Vendas <b class="av av--xs av--a">AN</b><b class="av av--xs av--b">BR</b></p><ul class="lane__list">
+                    <li class="chip" data-chip>“quero o modelo azul”</li>
+                    <li class="chip" data-chip>“qual o frete pra BH?”</li>
+                  </ul></div>
+                  <div class="lane"><p class="lane__head"><i class="dot dot--suporte"></i>Suporte <b class="av av--xs av--c">CA</b></p><ul class="lane__list">
+                    <li class="chip" data-chip>“o app não abre”</li>
+                    <li class="chip" data-chip>“como troco a senha?”</li>
+                  </ul></div>
+                  <div class="lane"><p class="lane__head"><i class="dot dot--fin"></i>Financeiro <b class="av av--xs av--d">DI</b></p><ul class="lane__list">
+                    <li class="chip" data-chip>“o pix caiu?”</li>
+                  </ul></div>
+                </div>
+              </div>
+            </div>
+            <figcaption class="demo-caption">Exemplo ilustrativo</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="pillar pillar--ink" aria-labelledby="p2-title" data-demo="campanhas">
+        <div class="container pillar__grid pillar__grid--flip">
+          <div class="pillar__copy">
+            <p class="pillar__index">02 · Campanhas <span class="pillar__plan">Em todos os planos</span></p>
+            <h2 class="pillar__title" data-lines id="p2-title">Uma campanha para milhares de clientes, sem lista de transmissão.</h2>
+            <p class="pillar__lead">Importe sua lista, use um modelo de mensagem aprovado e dispare. Depois acompanhe quantas mensagens foram entregues, lidas e respondidas.</p>
+            <ul class="pillar__points">
+              <li>Lista importada em planilha; quem pediu para sair é retirado automaticamente</li>
+              <li>Mensagens personalizadas com o nome de cada cliente</li>
+              <li>Resultado de cada campanha (entrega, leitura e quem respondeu), exportável em Excel</li>
+              <li>Nos planos Atendimento e Gestão, as respostas caem direto na fila</li>
+            </ul>
+          </div>
+          <figure class="pillar__demo">
+            <div class="app app--campaign" data-cursor-text="Demo" role="img" aria-label="Demonstração: uma campanha é configurada e disparada, e os contadores de mensagens enviadas, entregues, lidas e respondidas sobem." data-campaign>
+              <div class="app__bar" aria-hidden="true"><span class="app__title">Nova campanha</span><span class="app__status" data-campaign-status><i></i>Rascunho</span></div>
+              <div class="campaign" aria-hidden="true">
+                <div class="campaign__setup">
+                  <p class="field"><span>Nome</span><b>Promoção de aniversário</b></p>
+                  <p class="field"><span>Lista</span><b>clientes-ativos.xlsx</b><em class="pill">1.240 contatos</em></p>
+                  <div class="field field--msg"><span>Mensagem</span>
+                    <p class="msg msg--out msg--tpl">Oi, <mark>{{nome}}</mark>! Hoje a loja faz aniversário e quem ganha presente é você: 15% de desconto até domingo. Quer ver as novidades?</p>
+                  </div>
+                  <p class="campaign__fire"><span class="fake-btn" data-campaign-btn>Disparar campanha</span></p>
+                </div>
+                <div class="campaign__results">
+                  <div class="progress-wrap" data-campaign-wrap>
+                    <div class="progress"><span class="progress__bar" data-campaign-bar></span></div>
+                    <div class="fan" data-campaign-fan><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  </div>
+                  <dl class="stats">
+                    <div><dt>Enviadas</dt><dd data-countup="1240">1.240</dd></div>
+                    <div><dt>Entregues</dt><dd data-countup="1198">1.198</dd></div>
+                    <div><dt>Lidas</dt><dd data-countup="864">864</dd></div>
+                    <div><dt>Respostas</dt><dd data-countup="212">212</dd></div>
+                  </dl>
+                </div>
+              </div>
+            </div>
+            <figcaption class="demo-caption">Exemplo ilustrativo</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="pillar pillar--light" aria-labelledby="p3-title" data-demo="chatbot">
+        <div class="container pillar__grid">
+          <div class="pillar__copy">
+            <p class="pillar__index">03 · Chatbot e automações <span class="pillar__plan">Plano Sob medida</span></p>
+            <h2 class="pillar__title" data-lines id="p3-title">O que se repete, o robô resolve. O resto vai para a pessoa certa.</h2>
+            <p class="pillar__lead">Monte fluxos de atendimento com menus, perguntas e respostas automáticas. Segunda via, horário de funcionamento e status de pedido saem sozinhos, a qualquer hora.</p>
+            <ul class="pillar__points">
+              <li>Fluxos montados visualmente, sem programar</li>
+              <li>Respostas fora do horário comercial</li>
+              <li>Transferência para um atendente quando o cliente precisa</li>
+            </ul>
+          </div>
+          <figure class="pillar__demo">
+            <div class="app app--bot" data-cursor-text="Demo" role="img" aria-label="Demonstração: o cliente escolhe uma opção no menu do chatbot e recebe a segunda via do boleto automaticamente, enquanto o fluxo destaca cada etapa." data-bot>
+              <div class="app__bar" aria-hidden="true"><span class="app__title">Fluxo: Atendimento inicial</span><span class="app__status"><i></i>Publicado</span></div>
+              <div class="bot" aria-hidden="true">
+                <ol class="flow" data-flow>
+                  <li class="node" data-node><span class="node__kind">Gatilho</span>Cliente manda mensagem</li>
+                  <li class="node" data-node><span class="node__kind">Menu</span>Como podemos ajudar?
+                    <span class="node__opts"><em>1 Comprar</em><em>2 Suporte</em><em data-opt>3 2ª via do boleto</em></span>
+                  </li>
+                  <li class="node" data-node><span class="node__kind">Ação</span>Envia o boleto atualizado</li>
+                  <li class="node" data-node><span class="node__kind">Fim</span>Pergunta se pode ajudar em algo mais</li>
+                </ol>
+                <div class="phone" data-phone>
+                  <p class="msg msg--in" data-bot-msg>oi, boa noite</p>
+                  <p class="msg msg--out msg--bot" data-bot-msg>Olá! Como podemos ajudar?<br>1 Comprar<br>2 Suporte<br>3 2ª via do boleto</p>
+                  <p class="msg msg--in" data-bot-msg>3</p>
+                  <p class="msg msg--out msg--bot" data-bot-msg>Aqui está seu boleto atualizado 📄<br><u>boleto-0423.pdf</u></p>
+                  <p class="msg msg--out msg--bot" data-bot-msg>Posso ajudar em algo mais?</p>
+                </div>
+              </div>
+            </div>
+            <figcaption class="demo-caption">Exemplo ilustrativo</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="pillar pillar--cobalt" aria-labelledby="p4-title" data-demo="copiloto">
+        <div class="container pillar__grid pillar__grid--flip">
+          <div class="pillar__copy">
+            <p class="pillar__index">04 · Copiloto de IA <span class="pillar__plan">Plano Sob medida</span></p>
+            <h2 class="pillar__title" data-lines id="p4-title">Seu atendente responde melhor e mais rápido. Quem decide é ele.</h2>
+            <p class="pillar__lead">O copiloto lê a conversa e sugere a resposta. O atendente revisa, ajusta se quiser e envia. Menos tempo digitando, mais clientes atendidos.</p>
+            <ul class="pillar__points">
+              <li>Sugestões de resposta com base na conversa</li>
+              <li>O atendente revisa, edita se quiser e envia com um clique</li>
+              <li>Nada é enviado sem o atendente aprovar</li>
+            </ul>
+          </div>
+          <figure class="pillar__demo">
+            <div class="app app--copilot" data-cursor-text="Demo" role="img" aria-label="Demonstração: a cliente pergunta sobre entrega, o copiloto de IA analisa a conversa e escreve uma sugestão, e a atendente usa a sugestão e envia." data-copilot>
+              <div class="app__bar" aria-hidden="true"><span class="app__title">Luiza M. · Vendas</span><span class="app__status"><i></i>Ana atendendo</span></div>
+              <div class="copilot" aria-hidden="true">
+                <div class="copilot__chat">
+                  <p class="msg msg--in">Vocês entregam em Campinas? Preciso até sexta.</p>
+                  <p class="msg msg--out msg--sent" data-copilot-sent>Entregamos em Campinas, sim! Para chegar até sexta, o pedido precisa ser confirmado até quarta. Quer que eu separe o seu?</p>
+                </div>
+                <div class="copilot__panel" data-copilot-panel>
+                  <p class="copilot__label"><span class="spark" aria-hidden="true"></span>Copiloto</p>
+                  <p class="copilot__think"><span class="t-think" data-think><span class="t-think-sizer" aria-hidden="true">Consultando a base de conhecimento</span><span class="t-think-text" data-text="Sugestão pronta">Sugestão pronta</span></span></p>
+                  <p class="copilot__suggest t-stream" data-stream>Entregamos em Campinas, sim! Para chegar até sexta, o pedido precisa ser confirmado até quarta. Quer que eu separe o seu?</p>
+                  <p class="copilot__actions"><span class="fake-btn fake-btn--light" data-copilot-use>Usar sugestão</span><span class="fake-link">Editar</span></p>
+                </div>
+              </div>
+            </div>
+            <figcaption class="demo-caption">Exemplo ilustrativo</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="pillar pillar--light" aria-labelledby="p5-title" data-demo="relatorios">
+        <div class="container pillar__grid">
+          <div class="pillar__copy">
+            <p class="pillar__index">05 · Relatórios e indicadores <span class="pillar__plan">Plano Gestão</span></p>
+            <h2 class="pillar__title" data-lines id="p5-title">Saiba quanto tempo seu cliente espera. E quem resolve.</h2>
+            <p class="pillar__lead">Tempo de resposta, volume por departamento, desempenho de cada atendente e resultado das campanhas, atualizados enquanto sua equipe trabalha.</p>
+            <ul class="pillar__points">
+              <li>Tempo médio de primeira resposta e de resolução</li>
+              <li>Volume de conversas por dia, departamento e atendente</li>
+              <li>Exportação dos relatórios em Excel e PDF</li>
+            </ul>
+          </div>
+          <figure class="pillar__demo">
+            <div class="app app--report" data-cursor-text="Demo" role="img" aria-label="Demonstração de painel de relatórios com tempo médio de primeira resposta, conversas atendidas, taxa de resolução no primeiro contato e gráfico de conversas por dia da semana." data-report>
+              <div class="app__bar" aria-hidden="true"><span class="app__title">Relatórios · últimos 7 dias</span><span class="app__status"><i></i>Ao vivo</span></div>
+              <div class="report" aria-hidden="true">
+                <dl class="kpis">
+                  <div class="kpi"><dt>Primeira resposta</dt><dd><span data-countup="2" data-pad="0">2</span>min <span data-countup="14" data-pad="2">14</span>s</dd></div>
+                  <div class="kpi"><dt>Conversas atendidas</dt><dd data-countup="1386">1.386</dd></div>
+                  <div class="kpi"><dt>Resolvidas no 1º contato</dt><dd><span data-countup="78">78</span>%</dd></div>
+                </dl>
+                <div class="chart">
+                  <p class="chart__title">Conversas por dia</p>
+                  <ol class="bars">
+                    <li style="--v:.52"><i></i><span>seg</span></li>
+                    <li style="--v:.74"><i></i><span>ter</span></li>
+                    <li style="--v:.66"><i></i><span>qua</span></li>
+                    <li style="--v:.88"><i></i><span>qui</span></li>
+                    <li style="--v:1"><i></i><span>sex</span></li>
+                    <li style="--v:.42"><i></i><span>sáb</span></li>
+                    <li style="--v:.18"><i></i><span>dom</span></li>
+                  </ol>
+                </div>
+                <ul class="split">
+                  <li style="--v:.46"><span>Vendas</span><i></i><b>46%</b></li>
+                  <li style="--v:.34"><span>Suporte</span><i></i><b>34%</b></li>
+                  <li style="--v:.20"><span>Financeiro</span><i></i><b>20%</b></li>
+                </ul>
+              </div>
+            </div>
+            <figcaption class="demo-caption">Dados ilustrativos</figcaption>
+          </figure>
+        </div>
+      </section>
+    </div>
+
+    <!-- 4. COMO FUNCIONA -->
+    <section class="steps" id="como-funciona" aria-labelledby="steps-title" data-steps>
+      <div class="steps__stage container">
+        <p class="eyebrow">Como funciona</p>
+        <h2 class="steps__title" data-lines id="steps-title">Do cadastro à primeira conversa em três passos.</h2>
+        <div class="steps__body">
+        <div class="steps__track" aria-hidden="true"><span class="steps__fill" data-steps-fill></span></div>
+        <ol class="steps__list">
+          <li class="step" data-step>
+            <span class="step__num"><span>1</span></span>
+            <h3>Crie sua conta</h3>
+            <p>Faça o cadastro você mesmo, sem cartão de crédito, e comece seus 7 dias grátis na hora.</p>
+          </li>
+          <li class="step" data-step>
+            <span class="step__num"><span>2</span></span>
+            <h3>Conecte seu número</h3>
+            <p>Conecte a conta do WhatsApp oficial da sua empresa. A gente ajuda.</p>
+          </li>
+          <li class="step" data-step>
+            <span class="step__num"><span>3</span></span>
+            <h3>Chame sua equipe</h3>
+            <p>Crie os departamentos e convide a equipe. Um assistente guia cada passo.</p>
+          </li>
+        </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PLANOS -->
+    <section class="plans" id="planos" aria-labelledby="plans-title">
+      <div class="container">
+        <p class="eyebrow">Planos e preços</p>
+        <h2 class="section-title" data-lines id="plans-title">Comece grátis. Escolha o plano depois.</h2>
+        <p class="section-lead">O teste grátis de 7 dias usa o plano Atendimento e não pede cartão de crédito. Depois, você escolhe o plano.</p>
+        <ul class="plans__list">
+          <li class="plan">
+            <h3 class="plan__name">Campanhas</h3>
+            <p class="plan__for">Para disparar campanhas pelo WhatsApp oficial, sem caixa de entrada de atendimento.</p>
+            <p class="plan__price"><span class="plan__currency">R$</span><b>197</b><span class="plan__per">/mês</span></p>
+            <p class="plan__annual">ou R$ 164/mês no plano anual</p>
+            <ul class="plan__features">
+              <li><strong>2 usuários</strong> incluídos (adicional R$ 49/mês)</li>
+              <li>Conexão do WhatsApp oficial com a conta Business da sua empresa</li>
+              <li>Modelos de mensagem e campanhas com status de entrega e leitura</li>
+              <li>Contatos, listas, importação por planilha e lista de bloqueio</li>
+            </ul>
+            <p class="plan__limits">1 número (adicional R$ 79/mês) · 10.000 envios/mês · 25 modelos ativos · 10.000 contatos</p>
+            <a class="btn btn--ghost plan__cta" href="%VITE_SIGNUP_URL%" data-cta>Começar teste grátis</a>
+          </li>
+          <li class="plan plan--featured">
+            <p class="plan__badge">O teste grátis é neste plano</p>
+            <h3 class="plan__name">Atendimento</h3>
+            <p class="plan__for">Para equipes que atendem clientes pelo WhatsApp e também fazem campanhas.</p>
+            <p class="plan__price"><span class="plan__currency">R$</span><b>447</b><span class="plan__per">/mês</span></p>
+            <p class="plan__annual">ou R$ 372/mês no plano anual</p>
+            <ul class="plan__features">
+              <li><strong>5 usuários</strong> incluídos (adicional R$ 69/mês)</li>
+              <li>Tudo do Campanhas</li>
+              <li>Caixa de entrada compartilhada, filas, departamentos e distribuição entre atendentes</li>
+              <li>Respostas rápidas, classificação de atendimentos, boas-vindas e ausência</li>
+              <li>Aplicativo para celular</li>
+            </ul>
+            <p class="plan__limits">2 números · 30.000 envios/mês · 100 modelos ativos · 50.000 contatos · histórico de 12 meses</p>
+            <a class="btn btn--light plan__cta" href="%VITE_SIGNUP_URL%" data-cta>Começar teste grátis</a>
+          </li>
+          <li class="plan">
+            <h3 class="plan__name">Gestão</h3>
+            <p class="plan__for">Para operações que precisam medir e acompanhar a equipe.</p>
+            <p class="plan__price"><span class="plan__currency">R$</span><b>797</b><span class="plan__per">/mês</span></p>
+            <p class="plan__annual">ou R$ 664/mês no plano anual</p>
+            <ul class="plan__features">
+              <li><strong>10 usuários</strong> incluídos (adicional R$ 79/mês)</li>
+              <li>Tudo do Atendimento</li>
+              <li>Relatórios e painel analítico</li>
+              <li>Acompanhamento em tempo real e alertas</li>
+              <li>Exportação em Excel e PDF</li>
+            </ul>
+            <p class="plan__limits">3 números · 100.000 envios/mês · modelos sem limite da Velora · 200.000 contatos · histórico de 24 meses</p>
+            <a class="btn btn--ghost plan__cta" href="%VITE_SIGNUP_URL%" data-cta>Começar teste grátis</a>
+          </li>
+        </ul>
+        <div class="plans__custom">
+          <div class="plans__custom-copy">
+            <h3 class="plans__custom-name">Sob medida</h3>
+            <p>Chatbots e fluxos, Velora AI e copiloto, integrações e API, agenda e canais de e-mail e SMS, liberados conforme contrato. Limites definidos em contrato.</p>
+          </div>
+          <p class="plans__custom-price">A partir de <b>R$ 1.990</b>/mês<small>Implantação opcional a partir de R$ 1.500</small></p>
+          <a class="btn btn--ghost plans__custom-cta" href="%VITE_CONTACT_URL%" target="_blank" rel="noopener">Fale com a gente</a>
+        </div>
+        <p class="plans__note">Pacotes extras de 10.000 envios: R$ 49 (R$ 39 no Gestão). As tarifas de mensagem do WhatsApp são cobradas pela Meta diretamente na sua conta, sem acréscimo da Velora. O plano inclui os envios mensais indicados; pacotes extras podem ser comprados quando precisar.</p>
+      </div>
+    </section>
+
+    <!-- 6. FAQ -->
+    <section class="faq" id="duvidas" aria-labelledby="faq-title">
+      <div class="container faq__grid">
+        <div>
+          <p class="eyebrow">Perguntas frequentes</p>
+          <h2 class="section-title" data-lines id="faq-title">Dúvidas antes de começar.</h2>
+        </div>
+        <div class="faq__list" data-faq>
+          <div class="t-acc" data-open="false">
+            <h3><button class="t-acc-head" aria-expanded="false" aria-controls="faq-1" id="faq-1-h">O que é a API oficial do WhatsApp Business?<span class="t-acc-chevron"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5L8 10.5L12 6.5"/></svg></span></button></h3>
+            <div class="t-acc-panel" id="faq-1" role="region" aria-labelledby="faq-1-h"><div class="t-acc-panel-inner"><p>É a API oficial da Meta para empresas: número verificado, vários atendentes, automações e campanhas com modelos de mensagem aprovados, sem risco de bloqueio por uso de ferramentas não oficiais. A Velora funciona em cima dela.</p></div></div>
+          </div>
+          <div class="t-acc" data-open="false">
+            <h3><button class="t-acc-head" aria-expanded="false" aria-controls="faq-2" id="faq-2-h">Como funciona o teste grátis de 7 dias?<span class="t-acc-chevron"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5L8 10.5L12 6.5"/></svg></span></button></h3>
+            <div class="t-acc-panel" id="faq-2" role="region" aria-labelledby="faq-2-h"><div class="t-acc-panel-inner"><p>Não pede cartão de crédito. No cadastro você informa só o nome da empresa, seu nome e seu e-mail, e define a senha por um link que chega no e-mail. São 7 dias com os recursos do plano Atendimento e um limite de envios para teste: 1 campanha por dia, até 100 destinatários por dia e 500 envios no total.</p><p>Avisamos 2 dias antes de o teste acabar. Se você não contratar, a conta fica em modo somente leitura por 30 dias: você vê tudo, mas não envia nem responde. Depois disso a assinatura é encerrada, sem apagar seus dados. Para contratar, fale com a gente pelo WhatsApp <a href="%VITE_CONTACT_URL%" target="_blank" rel="noopener">(31) 99173-2236</a>.</p></div></div>
+          </div>
+          <div class="t-acc" data-open="false">
+            <h3><button class="t-acc-head" aria-expanded="false" aria-controls="faq-3" id="faq-3-h">Posso usar o número que já tenho?<span class="t-acc-chevron"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5L8 10.5L12 6.5"/></svg></span></button></h3>
+            <div class="t-acc-panel" id="faq-3" role="region" aria-labelledby="faq-3-h"><div class="t-acc-panel-inner"><p>Sim, desde que o número esteja na API oficial do WhatsApp, na conta Business da sua empresa na Meta. Se ele estiver hoje no aplicativo WhatsApp ou WhatsApp Business, a gente orienta a migração. Por enquanto não é possível usar o mesmo número no aplicativo e na Velora ao mesmo tempo.</p></div></div>
+          </div>
+          <div class="t-acc" data-open="false">
+            <h3><button class="t-acc-head" aria-expanded="false" aria-controls="faq-4" id="faq-4-h">Quantas pessoas da equipe podem usar?<span class="t-acc-chevron"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5L8 10.5L12 6.5"/></svg></span></button></h3>
+            <div class="t-acc-panel" id="faq-4" role="region" aria-labelledby="faq-4-h"><div class="t-acc-panel-inner"><p>Depende do plano: o Campanhas inclui 2 usuários, o Atendimento 5 e o Gestão 10. Cada usuário adicional custa R$ 49, R$ 69 ou R$ 79 por mês, conforme o plano. No Sob medida, o número é definido em contrato.</p></div></div>
+          </div>
+          <div class="t-acc" data-open="false">
+            <h3><button class="t-acc-head" aria-expanded="false" aria-controls="faq-5" id="faq-5-h">O copiloto de IA responde sozinho para o cliente?<span class="t-acc-chevron"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5L8 10.5L12 6.5"/></svg></span></button></h3>
+            <div class="t-acc-panel" id="faq-5" role="region" aria-labelledby="faq-5-h"><div class="t-acc-panel-inner"><p>Não. O copiloto sugere a resposta e o atendente decide se usa, edita ou descarta. Já o chatbot com IA responde sozinho, mas só dentro dos fluxos que você configurar. Os dois fazem parte do plano Sob medida.</p></div></div>
+          </div>
+          <div class="t-acc" data-open="false">
+            <h3><button class="t-acc-head" aria-expanded="false" aria-controls="faq-6" id="faq-6-h">Quanto custa disparar uma campanha?<span class="t-acc-chevron"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5L8 10.5L12 6.5"/></svg></span></button></h3>
+            <div class="t-acc-panel" id="faq-6" role="region" aria-labelledby="faq-6-h"><div class="t-acc-panel-inner"><p>Na Velora, nada além do plano. Cada plano inclui envios mensais (10.000, 30.000 ou 100.000) e, se precisar de mais, você compra pacotes extras na página Meu plano. Envios com erro ou cancelados voltam para o saldo. Se o saldo acabar, a campanha pausa até você comprar um pacote ou o mês virar.</p><p>As tarifas de mensagem do WhatsApp são cobradas pela Meta diretamente na sua conta da Meta, sem acréscimo da Velora.</p></div></div>
+          </div>
+          <div class="t-acc" data-open="false">
+            <h3><button class="t-acc-head" aria-expanded="false" aria-controls="faq-7" id="faq-7-h">Posso cancelar quando quiser?<span class="t-acc-chevron"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5L8 10.5L12 6.5"/></svg></span></button></h3>
+            <div class="t-acc-panel" id="faq-7" role="region" aria-labelledby="faq-7-h"><div class="t-acc-panel-inner"><p>Sim. O responsável pela conta cancela pela página Meu plano quando quiser, sem multa no plano mensal. A conta segue funcionando até o fim do período já pago, e dá para desistir do cancelamento antes dessa data. Depois de cancelada, seus dados continuam guardados. [PREENCHER: regra de reembolso do plano anual]</p></div></div>
+          </div>
+          <div class="t-acc" data-open="false">
+            <h3><button class="t-acc-head" aria-expanded="false" aria-controls="faq-8" id="faq-8-h">Como meus dados e os dos meus clientes são protegidos?<span class="t-acc-chevron"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5L8 10.5L12 6.5"/></svg></span></button></h3>
+            <div class="t-acc-panel" id="faq-8" role="region" aria-labelledby="faq-8-h"><div class="t-acc-panel-inner"><p>Os dados de cada empresa ficam isolados no banco de dados. O acesso à sua conta da Meta é guardado cifrado, com uma chave própria para cada empresa. As senhas são guardadas de forma irreversível, e há limite de tentativas de login. Quem pediu para não receber mensagens entra na lista de bloqueio, conferida a cada envio. Todo acesso do suporte à sua conta fica registrado. [PREENCHER: onde os dados ficam armazenados]</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CTA FINAL -->
+    <section class="final" aria-labelledby="final-title" data-final>
+      <div class="container final__inner">
+        <p class="final__badge"><i aria-hidden="true"></i>7 dias grátis · sem cartão</p>
+        <h2 class="final__title" id="final-title" data-lines>Coloque seu atendimento <em>em&nbsp;ordem.</em></h2>
+        <p class="final__lead">Teste a Velora com sua equipe e seus clientes de verdade. Você mesmo faz o cadastro.</p>
+        <span class="magnet magnet--big" data-magnetic>
+          <a class="btn btn--primary btn--xl final__cta" href="%VITE_SIGNUP_URL%" data-cta>
+            Começar teste grátis
+            <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg>
+          </a>
+        </span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <a class="logo footer__logo" href="#topo" aria-label="Velora, voltar ao início"><svg class="logo__svg " viewBox="0 0 112 32" fill="none" stroke-linecap="round" aria-hidden="true"><g class="logo__symbol"><path d="M6.6 7.4 L13.9 23.9" stroke-width="5"/><path d="M17.9 24.4 L25.21 7.95" stroke-width="2.6"/><path d="M21.6 24.4 L26.55 13.25" stroke-width="2.6" stroke-opacity=".62"/><path d="M25.3 24.4 L27.90 18.55" stroke-width="2.6" stroke-opacity=".34"/></g><g class="logo__word" transform="translate(36.5 4.7) scale(.86)" stroke-width="2.7" stroke-linejoin="round"><path d="M2 10 L7.6 24 L13.2 10"/><path d="M18.3 17 H30.4 A6.6 6.6 0 1 0 28.9 21.6"/><path d="M36.4 3 V24"/><circle cx="48.6" cy="17" r="6.9"/><path d="M61.4 10 V24 M61.4 16.6 A6.6 6.6 0 0 1 68 10"/><circle cx="77" cy="17" r="6.9"/><path d="M83.9 10 V24"/></g></svg></a>
+      <nav aria-label="Rodapé">
+        <ul class="footer__links">
+          <li><a class="t-learn" href="#produto">Produto<span class="t-learn-chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path class="t-learn-arm t-learn-arm-top" d="M6 4L10 8"/><path class="t-learn-arm t-learn-arm-bot" d="M10 8L6 12"/></svg></span></a></li>
+          <li><a class="t-learn" href="#como-funciona">Como funciona<span class="t-learn-chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path class="t-learn-arm t-learn-arm-top" d="M6 4L10 8"/><path class="t-learn-arm t-learn-arm-bot" d="M10 8L6 12"/></svg></span></a></li>
+          <li><a class="t-learn" href="#planos">Planos<span class="t-learn-chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path class="t-learn-arm t-learn-arm-top" d="M6 4L10 8"/><path class="t-learn-arm t-learn-arm-bot" d="M10 8L6 12"/></svg></span></a></li>
+          <li><a class="t-learn" href="#duvidas">Dúvidas<span class="t-learn-chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path class="t-learn-arm t-learn-arm-top" d="M6 4L10 8"/><path class="t-learn-arm t-learn-arm-bot" d="M10 8L6 12"/></svg></span></a></li>
+          <li><a class="t-learn" href="%VITE_SIGNUP_URL%" data-cta>Teste grátis<span class="t-learn-chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path class="t-learn-arm t-learn-arm-top" d="M6 4L10 8"/><path class="t-learn-arm t-learn-arm-bot" d="M10 8L6 12"/></svg></span></a></li>
+        </ul>
+      </nav>
+      <p class="footer__tagline">Conecte. Automatize. Evolua.</p>
+      <p class="footer__legal">© 2026 Velora · Lucas C Gheno Desenvolvimento de Software LTDA · CNPJ 68.933.849/0001-51 · <a href="mailto:contato@izcode.com.br">contato@izcode.com.br</a> · WhatsApp <a href="%VITE_CONTACT_URL%" target="_blank" rel="noopener">(31) 99173-2236</a>. <a href="/termos/">Termos de uso</a> · <a href="/privacidade/">Política de privacidade</a></p>
+      <p class="footer__note">Plataforma construída sobre a API oficial do WhatsApp Business.</p>
+      <p class="footer__credit">Site feito por <a href="https://izcode.com.br" target="_blank" rel="noopener">izcode.com.br</a></p>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/js/main.js"></script>
+</body>
+</html>

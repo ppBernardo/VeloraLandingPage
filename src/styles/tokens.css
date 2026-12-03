@@ -1,0 +1,119 @@
+@font-face {
+  font-family: "Bricolage";
+  src: url("/fonts/bricolage.woff2") format("woff2-variations");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jbmono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+/* Fallback com métricas próximas para reduzir o salto de layout */
+@font-face {
+  font-family: "Bricolage Fallback";
+  src: local("Arial");
+  size-adjust: 104%;
+  ascent-override: 92%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+:root {
+  /* Cor: tema escuro, alinhado à identidade do app Velora (índigo #4F46E5 sobre azul-marinho).
+     Os nomes "cobalt" foram mantidos; os valores agora são o índigo da marca. */
+  --bg: #060912;             /* fundo da página */
+  --bg-alt: #0b1120;         /* seções alternadas */
+  --surface: #111827;        /* janelas e cartões */
+  --surface-2: #172033;      /* painéis internos */
+  --surface-3: #1e293b;      /* chips e avatares */
+  --line: #263244;
+  --line-strong: #334155;
+  --text: #f8fafc;           /* 17.7:1 sobre o fundo */
+  --muted: #9aa7ba;          /* 5.9 a 7.8:1 em todas as superfícies */
+  --coral: #ff5a36;          /* caos: 6.4:1 sobre o fundo */
+  --coral-tint: #2a140f;
+  --coral-ink: #ffe1d9;      /* texto do balão do caos, 14:1 */
+  --coral-soft: #ff9c85;     /* texto pequeno no balão, 8.6:1 */
+  --cobalt: #4f46e5;         /* ordem: preenchimentos e botões (branco sobre ele 6.7:1) */
+  --cobalt-hover: #5b54eb;
+  --cobalt-bright: #818cf8;  /* cobalto para títulos sobre o fundo escuro, 4.85:1 */
+  --accent: #a5b4fc;         /* cobalto para texto pequeno e foco, 7.8:1 */
+  --cobalt-tint: #1e1b4b;
+  --accent-ink: #c7d2fe;     /* texto sobre cobalt-tint, 10:1 */
+  --on-cobalt: #ffffff;
+  --on-cobalt-muted: #e0e7ff;/* 5.2:1 sobre cobalto */
+  --q-vendas: #6366f1;
+  --q-suporte: #a5b4fc;
+  --q-fin: #f8fafc;
+
+  /* Tipo */
+  --font-display: "Bricolage", "Bricolage Fallback", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --fs-display: clamp(3.4rem, 1rem + 8.4vw, 10rem);
+  --fs-h2: clamp(2.4rem, 1.2rem + 5.2vw, 6rem);
+  --fs-h3: clamp(1.35rem, 1.1rem + 1vw, 1.9rem);
+  --fs-lead: clamp(1.1rem, 1rem + .45vw, 1.4rem);
+  --fs-body: 1rem;
+  --fs-small: .875rem;
+  --fs-mono: .75rem;
+
+  /* Espaço */
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --section: clamp(5.5rem, 4rem + 9vw, 12rem);
+  --radius: 14px;
+  --radius-lg: 22px;
+
+  /* Movimento: tokens do transitions.dev */
+  --duration-stagger: 40ms;
+  --duration-micro: 80ms;
+  --duration-quick: 150ms;
+  --duration-fast: 250ms;
+  --duration-medium: 350ms;
+  --duration-slow: 400ms;
+  --duration-very-slow: 500ms;
+  --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: ease-in-out;
+  --ease-out: ease-out;
+  --ease-linear: linear;
+  --ease-bounce: cubic-bezier(0.34, 1.36, 0.64, 1);
+  --distance-micro: 4px;
+  --distance-base: 8px;
+  --distance-medium: 12px;
+  --blur-small: 2px;
+  --blur-medium: 3px;
+
+  /* Receitas do transitions.dev em uso */
+  --dropdown-open-dur: 250ms;
+  --dropdown-close-dur: 150ms;
+  --dropdown-pre-scale: 0.97;
+  --dropdown-closing-scale: 0.99;
+  --dropdown-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --subtle-dur: 455ms;
+  --subtle-distance: 0.14em;
+  --subtle-blur: 0.042em;
+  --subtle-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --think-hold: 1300ms;
+  --think-swap: 150ms;
+  --think-gap: 50ms;
+  --think-distance: 8px;
+  --think-blur: 2px;
+  --think-shimmer: 2000ms;
+  --think-base: #9aa7ba;
+  --think-highlight: #ffffff;
+  --think-ease: ease-in-out;
+  --stream-gap: 55ms;
+  --stream-fade: 350ms;
+  --stream-blur: 1px;
+  --stream-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --acc-expand: 250ms;
+  --acc-collapse: 250ms;
+  --acc-chevron: 250ms;
+  --acc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --learn-shift: 2px;
+  --learn-spread: 8deg;
+  --learn-in: 350ms;
+  --learn-out: 350ms;
+  --learn-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}

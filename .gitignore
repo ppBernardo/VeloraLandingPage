@@ -1,0 +1,15 @@
+# Dependências e build
+node_modules
+dist
+
+# Variáveis locais (segredos, se um dia houver, vão em .env.local)
+.env.local
+.env.*.local
+*.local
+
+# Configurações locais do editor/assistente
+.claude/
+
+# Sistema
+.DS_Store
+Thumbs.db

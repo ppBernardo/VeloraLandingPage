@@ -177,3 +177,71 @@ export function initDemoTilt() {
     });
   });
 }
+
+/**
+ * Vídeo: enquanto está na tela, toca sem som e em loop como prévia (só com movimento liberado).
+ * Clicar no vídeo ou em "Assistir com som" recomeça do início, já com som e controles. Fora da tela, pausa.
+ * Sem JavaScript o vídeo já tem controles nativos; aqui eles só são escondidos durante a prévia.
+ */
+export function initShowreel() {
+  const section = document.querySelector("[data-showreel]");
+  if (!section) return;
+  const frame = section.querySelector("[data-showreel-frame]");
+  const video = section.querySelector("[data-showreel-video]");
+  const btn = section.querySelector("[data-showreel-play]");
+  const motion = matchMedia(MOTION_OK).matches;
+  const saveData = navigator.connection?.saveData;
+  let sound = false;
+  let visible = false;
+
+  const preview = () => {
+    sound = false;
+    section.classList.remove("is-sound");
+    video.controls = false;
+    video.muted = true;
+    video.loop = true;
+    if (motion && !saveData && visible) video.play().catch(() => {});
+  };
+  video.controls = false;
+  video.muted = true;
+  btn.hidden = false;
+
+  const watch = () => {
+    sound = true;
+    section.classList.add("is-sound");
+    video.muted = false;
+    video.loop = false;
+    video.controls = true;
+    video.currentTime = 0;
+    video.play().catch(() => {});
+    video.focus({ preventScroll: true });
+  };
+  btn.addEventListener("click", watch);
+  // Clicar ou tocar em qualquer ponto do vídeo durante a prévia já começa com som
+  video.addEventListener("click", (e) => {
+    if (sound) return;
+    e.preventDefault();
+    watch();
+  });
+  video.addEventListener("ended", () => { if (sound) { video.currentTime = 0; preview(); } });
+
+  // Carrega e toca só perto da tela; pausa ao sair
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (visible) {
+      if (video.preload === "none") video.preload = "auto";
+      if (!sound && motion && !saveData) video.play().catch(() => {});
+    } else if (!video.paused) {
+      video.pause();
+    }
+  }, { rootMargin: "200px 0px" }).observe(frame);
+
+  // A janela do vídeo cresce enquanto entra na tela
+  const mm = gsap.matchMedia();
+  mm.add(MOTION_OK, () => {
+    gsap.fromTo(frame, { scale: 0.84, y: 40 }, {
+      scale: 1, y: 0, ease: "none",
+      scrollTrigger: { trigger: frame, start: "top bottom", end: "top 25%", scrub: 0.5 },
+    });
+  });
+}

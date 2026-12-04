@@ -102,6 +102,29 @@
       </div>
     </section>
 
+    <!-- VÍDEO -->
+    <section class="showreel" aria-labelledby="showreel-title" data-showreel>
+      <div class="container showreel__head">
+        <p class="eyebrow">Em 52 segundos</p>
+        <h2 class="showreel__title" id="showreel-title" data-lines>Veja a Velora funcionando.</h2>
+      </div>
+      <div class="container container--wide">
+        <figure class="showreel__frame" data-showreel-frame data-cursor-text="Assistir">
+          <video class="showreel__video" data-showreel-video controls playsinline preload="none"
+            poster="/media/velora-poster.webp" width="1920" height="1080"
+            aria-label="Vídeo de apresentação da Velora, com legendas na imagem">
+            <source src="/media/velora-720.mp4" type="video/mp4" media="(max-width: 899px)">
+            <source src="/media/velora-1080.mp4" type="video/mp4">
+          </video>
+          <button class="showreel__play" type="button" data-showreel-play aria-label="Assistir o vídeo com som, 52 segundos" hidden>
+            <span class="showreel__play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+            <span class="showreel__label">Assistir com som</span>
+            <span class="showreel__time">0:52</span>
+          </button>
+        </figure>
+      </div>
+    </section>
+
     <!-- REVELAÇÃO DO PRODUTO -->
     <section class="reveal" aria-labelledby="reveal-title" data-reveal-section>
       <div class="container reveal__head">

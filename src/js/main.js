@@ -34,6 +34,7 @@ const root = document.documentElement;
 
     const story = await import("./sections/story.js");
     story.initManifesto();
+    story.initShowreel();
     story.initReveal();
     await yieldTask();
     (await import("./sections/chaos.js")).initChaos();

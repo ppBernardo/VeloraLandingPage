@@ -70,7 +70,7 @@ export function initStage({ swarmModule } = {}) {
       const sync = () => swarm.setActive(seen.top || seen.end);
       triggers.push(ScrollTrigger.create({
         // vai até o fim do degradê no topo da seção da plataforma, onde o anel termina de sumir
-        trigger: "[data-hero-section]", start: "top bottom", endTrigger: "[data-reveal-section]",
+        trigger: "[data-hero-section]", start: "top bottom", endTrigger: "[data-showreel]",
         end: () => "top+=" + Math.round(window.innerHeight * 0.4) + " top", refreshPriority: LAST,
         onToggle: (self) => { seen.top = self.isActive; sync(); },
         onRefresh: (self) => { seen.top = self.isActive; sync(); },

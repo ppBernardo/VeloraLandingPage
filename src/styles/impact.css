@@ -110,12 +110,37 @@ html:not(.motion) .hero__hint { display: none; }
 .manifesto__text span { color: var(--accent); }
 
 /* ---------- Revelação do produto ---------- */
-/* O topo é um degradê: o anel 3D some aos poucos atrás da seção, sem linha de corte */
-.reveal {
-  padding-bottom: var(--section); padding-top: clamp(6rem, 18vh, 12rem);
+.reveal { padding-bottom: var(--section); padding-top: clamp(4rem, 2rem + 6vw, 8rem); }
+
+/* ---------- Vídeo ----------
+   O topo é um degradê: o anel 3D some aos poucos atrás da seção, sem linha de corte. */
+.showreel {
+  padding-top: clamp(6rem, 18vh, 12rem); padding-bottom: clamp(3rem, 2rem + 4vw, 6rem);
   background-color: transparent;
   background-image: linear-gradient(to bottom, rgba(6, 9, 18, 0) 0, var(--bg) clamp(8rem, 30vh, 20rem));
 }
+main > .showreel { background-color: transparent; }
+.showreel__title { margin-top: 1.25rem; font-size: var(--fs-h2); font-weight: 780; line-height: .95; letter-spacing: -.045em; max-width: 14ch; text-wrap: balance; }
+.showreel__frame {
+  position: relative; margin-top: clamp(2rem, 1.5rem + 2.5vw, 4rem);
+  aspect-ratio: 16 / 9; border-radius: clamp(14px, 2vw, 28px); overflow: hidden; background: #000;
+  box-shadow: 0 60px 140px -50px rgba(79, 70, 229, .6), 0 0 0 1px rgba(129, 140, 248, .2);
+  will-change: transform;
+}
+.showreel__video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.showreel__play {
+  position: absolute; left: clamp(1rem, 3vw, 2rem); bottom: clamp(1rem, 3vw, 2rem);
+  display: inline-flex; align-items: center; gap: .85rem; min-height: 56px; padding: .45rem 1.2rem .45rem .45rem;
+  border: 1px solid rgba(255, 255, 255, .22); border-radius: 999px; background: rgba(6, 9, 18, .78);
+  color: var(--text); font-weight: 640; font-size: 1rem; cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-smooth-out), opacity var(--duration-fast) var(--ease-smooth-out);
+}
+.showreel__play:hover { background: rgba(6, 9, 18, .95); }
+.showreel__play-icon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--cobalt); }
+.showreel__play-icon svg { width: 20px; height: 20px; fill: #fff; margin-left: 2px; }
+.showreel__time { font-family: var(--font-mono); font-size: .75rem; color: var(--muted); }
+.showreel.is-sound .showreel__play { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .showreel__play { transition: none; } }
 .reveal__title { margin-top: 1.25rem; font-size: var(--fs-h2); font-weight: 780; line-height: .95; letter-spacing: -.045em; max-width: 14ch; text-wrap: balance; }
 .reveal__stage { margin-top: clamp(2.5rem, 2rem + 3vw, 5rem); }
 .reveal__figure { will-change: transform; }
@@ -208,3 +233,11 @@ html:not(.motion) .marquee__row { overflow: hidden; }
 .footer__credit { color: var(--muted); font-size: var(--fs-small); }
 .footer__credit a { color: var(--accent); text-underline-offset: 3px; }
 @media (min-width: 900px) { .footer__credit { grid-column: 2; text-align: right; } }
+
+@media (max-width: 599px) {
+  .showreel__play { left: .6rem; bottom: .6rem; min-height: 44px; gap: .5rem; padding: .3rem .8rem .3rem .3rem; font-size: .85rem; }
+  .showreel__play-icon { width: 36px; height: 36px; }
+  .showreel__play-icon svg { width: 16px; height: 16px; }
+  .showreel__label { display: none; }
+}
+.showreel:not(.is-sound) .showreel__video { cursor: pointer; }

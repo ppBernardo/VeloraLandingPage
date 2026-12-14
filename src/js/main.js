@@ -1,9 +1,11 @@
 import { gsap, ScrollTrigger, yieldTask, prefersReduced } from "./lib/core.js";
 import { initFaq } from "./ui/faq.js";
+import { initBilling } from "./ui/billing.js";
 
 // Cada parte é um módulo separado: o navegador avalia um por vez, em tarefas curtas.
 // A ordem segue a página de cima para baixo, porque os ScrollTriggers são calculados nessa ordem.
 initFaq();
+initBilling();
 const root = document.documentElement;
 
 (async () => {

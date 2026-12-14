@@ -36,7 +36,7 @@ Ao criar uma conta, iniciar o teste grátis ou usar a plataforma, a empresa cont
 
 4.1. Os preços, limites (usuários, números, envios, contatos, templates e período de histórico) e recursos de cada plano são os publicados na página de planos no momento da contratação.
 
-4.2. A cobrança é mensal ou anual, antecipada, conforme a periodicidade escolhida. [PREENCHER: formas de pagamento aceitas, por exemplo boleto ou PIX] A fatura vence em [PREENCHER: prazo, hoje 5 dias] após a emissão.
+4.2. A cobrança é mensal ou anual, antecipada, conforme a periodicidade escolhida. No plano anual, os 12 (doze) meses são cobrados em uma única fatura. O pagamento é feito na própria plataforma, por Pix ou cartão de crédito. A fatura vence em 5 (cinco) dias após a emissão. A troca entre cobrança mensal e anual é feita na área "Meu plano": durante o teste grátis vale na hora; com a assinatura ativa, vale na renovação seguinte, sem cobrança proporcional.
 
 4.3. Pacotes extras de envios, usuários e números adicionais são cobrados à parte, pelos valores informados na plataforma.
 

@@ -6,7 +6,7 @@
   <title>Velora · Atendimento e campanhas, em ordem</title>
   <meta name="description" content="Caixa de atendimento com filas, campanhas, chatbot, copiloto de IA e relatórios na API oficial do WhatsApp Business. Teste grátis por 7 dias.">
   <link rel="canonical" href="%VITE_SITE_URL%/">
-  <meta name="theme-color" content="#09090A">
+  <meta name="theme-color" content="#060912">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
@@ -14,10 +14,49 @@
   <meta property="og:title" content="Velora · Seu atendimento, em ordem">
   <meta property="og:description" content="Atendimento com filas, campanhas, chatbot, copiloto de IA e relatórios na API oficial do WhatsApp Business. Teste grátis por 7 dias.">
   <meta property="og:url" content="%VITE_SITE_URL%/">
-  <meta property="og:image" content="%VITE_SITE_URL%/og.png">
+  <meta property="og:image" content="%VITE_SITE_URL%/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Velora: seu atendimento, em ordem">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Velora · Seu atendimento, em ordem">
+  <meta name="twitter:description" content="Atendimento com filas, campanhas, chatbot, copiloto de IA e relatórios na API oficial do WhatsApp Business. Teste grátis por 7 dias.">
+  <meta name="twitter:image" content="%VITE_SITE_URL%/og.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "%VITE_SITE_URL%/#org",
+        "name": "Velora",
+        "legalName": "Lucas C Gheno Desenvolvimento de Software LTDA",
+        "url": "%VITE_SITE_URL%/",
+        "logo": "%VITE_SITE_URL%/favicon.svg",
+        "email": "contato@izcode.com.br",
+        "taxID": "68.933.849/0001-51"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Velora",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "description": "Caixa de atendimento com filas, campanhas, chatbot, copiloto de IA e relatórios na API oficial do WhatsApp Business.",
+        "url": "%VITE_SITE_URL%/",
+        "publisher": { "@id": "%VITE_SITE_URL%/#org" },
+        "offers": [
+          { "@type": "Offer", "name": "Campanhas, mensal", "price": "197.00", "priceCurrency": "BRL" },
+          { "@type": "Offer", "name": "Campanhas, anual", "price": "1968.00", "priceCurrency": "BRL" },
+          { "@type": "Offer", "name": "Atendimento, mensal", "price": "447.00", "priceCurrency": "BRL" },
+          { "@type": "Offer", "name": "Atendimento, anual", "price": "4464.00", "priceCurrency": "BRL" },
+          { "@type": "Offer", "name": "Gestão, mensal", "price": "797.00", "priceCurrency": "BRL" },
+          { "@type": "Offer", "name": "Gestão, anual", "price": "7968.00", "priceCurrency": "BRL" }
+        ]
+      }
+    ]
+  }
+  </script>
 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
@@ -526,13 +565,18 @@
       <div class="container">
         <p class="eyebrow">Planos e preços</p>
         <h2 class="section-title" data-lines id="plans-title">Comece grátis. Escolha o plano depois.</h2>
-        <p class="section-lead">O teste grátis de 7 dias usa o plano Atendimento e não pede cartão de crédito. Depois, você escolhe o plano.</p>
+        <p class="section-lead">O teste grátis de 7 dias usa o plano Atendimento e não pede cartão de crédito. Depois, você escolhe o plano e se quer pagar por mês ou por ano.</p>
+        <div class="billing" role="radiogroup" aria-label="Forma de cobrança" data-billing>
+          <button class="billing__opt" type="button" role="radio" aria-checked="true" data-billing-opt="mensal">Mensal</button>
+          <button class="billing__opt" type="button" role="radio" aria-checked="false" tabindex="-1" data-billing-opt="anual">Anual <span class="billing__save">2 meses grátis</span></button>
+        </div>
+        <p class="visually-hidden" aria-live="polite" data-billing-status></p>
         <ul class="plans__list">
           <li class="plan">
             <h3 class="plan__name">Campanhas</h3>
             <p class="plan__for">Para disparar campanhas pelo WhatsApp oficial, sem caixa de entrada de atendimento.</p>
-            <p class="plan__price"><span class="plan__currency">R$</span><b>197</b><span class="plan__per">/mês</span></p>
-            <p class="plan__annual">ou R$ 164/mês no plano anual</p>
+            <p class="plan__price" data-price data-mensal="197" data-anual="164"><span class="plan__currency">R$</span><b>197</b><span class="plan__per">/mês</span></p>
+            <p class="plan__annual" data-annual-note data-mensal="ou R$ 164/mês no plano anual (2 meses grátis)" data-anual="R$ 1.968 por ano, em uma cobrança. Economia de R$ 396.">ou R$ 164/mês no plano anual (2 meses grátis)</p>
             <ul class="plan__features">
               <li><strong>2 usuários</strong> incluídos (adicional R$ 49/mês)</li>
               <li>Conexão do WhatsApp oficial com a conta Business da sua empresa</li>
@@ -540,38 +584,38 @@
               <li>Contatos, listas, importação por planilha e lista de bloqueio</li>
             </ul>
             <p class="plan__limits">1 número (adicional R$ 79/mês) · 10.000 envios/mês · 25 modelos ativos · 10.000 contatos</p>
-            <a class="btn btn--ghost plan__cta" href="%VITE_SIGNUP_URL%" data-cta>Começar teste grátis</a>
+            <a class="btn btn--ghost plan__cta" href="%VITE_SIGNUP_URL%" data-plan-cta="campanhas" data-cta>Começar teste grátis</a>
           </li>
           <li class="plan plan--featured">
             <p class="plan__badge">O teste grátis é neste plano</p>
             <h3 class="plan__name">Atendimento</h3>
             <p class="plan__for">Para equipes que atendem clientes pelo WhatsApp e também fazem campanhas.</p>
-            <p class="plan__price"><span class="plan__currency">R$</span><b>447</b><span class="plan__per">/mês</span></p>
-            <p class="plan__annual">ou R$ 372/mês no plano anual</p>
+            <p class="plan__price" data-price data-mensal="447" data-anual="372"><span class="plan__currency">R$</span><b>447</b><span class="plan__per">/mês</span></p>
+            <p class="plan__annual" data-annual-note data-mensal="ou R$ 372/mês no plano anual (2 meses grátis)" data-anual="R$ 4.464 por ano, em uma cobrança. Economia de R$ 900.">ou R$ 372/mês no plano anual (2 meses grátis)</p>
             <ul class="plan__features">
-              <li><strong>5 usuários</strong> incluídos (adicional R$ 69/mês)</li>
+              <li><strong>5 usuários</strong> incluídos (adicional R$ 49/mês)</li>
               <li>Tudo do Campanhas</li>
               <li>Caixa de entrada compartilhada, filas, departamentos e distribuição entre atendentes</li>
               <li>Respostas rápidas, classificação de atendimentos, boas-vindas e ausência</li>
               <li>Aplicativo para celular</li>
             </ul>
-            <p class="plan__limits">2 números · 30.000 envios/mês · 100 modelos ativos · 50.000 contatos · histórico de 12 meses</p>
-            <a class="btn btn--light plan__cta" href="%VITE_SIGNUP_URL%" data-cta>Começar teste grátis</a>
+            <p class="plan__limits">2 números (adicional R$ 79/mês) · 30.000 envios/mês · 100 modelos ativos · 50.000 contatos · histórico de 12 meses</p>
+            <a class="btn btn--light plan__cta" href="%VITE_SIGNUP_URL%" data-plan-cta="atendimento" data-cta>Começar teste grátis</a>
           </li>
           <li class="plan">
             <h3 class="plan__name">Gestão</h3>
             <p class="plan__for">Para operações que precisam medir e acompanhar a equipe.</p>
-            <p class="plan__price"><span class="plan__currency">R$</span><b>797</b><span class="plan__per">/mês</span></p>
-            <p class="plan__annual">ou R$ 664/mês no plano anual</p>
+            <p class="plan__price" data-price data-mensal="797" data-anual="664"><span class="plan__currency">R$</span><b>797</b><span class="plan__per">/mês</span></p>
+            <p class="plan__annual" data-annual-note data-mensal="ou R$ 664/mês no plano anual (2 meses grátis)" data-anual="R$ 7.968 por ano, em uma cobrança. Economia de R$ 1.596.">ou R$ 664/mês no plano anual (2 meses grátis)</p>
             <ul class="plan__features">
-              <li><strong>10 usuários</strong> incluídos (adicional R$ 79/mês)</li>
+              <li><strong>10 usuários</strong> incluídos (adicional R$ 49/mês)</li>
               <li>Tudo do Atendimento</li>
               <li>Relatórios e painel analítico</li>
               <li>Acompanhamento em tempo real e alertas</li>
               <li>Exportação em Excel e PDF</li>
             </ul>
-            <p class="plan__limits">3 números · 100.000 envios/mês · modelos sem limite da Velora · 200.000 contatos · histórico de 24 meses</p>
-            <a class="btn btn--ghost plan__cta" href="%VITE_SIGNUP_URL%" data-cta>Começar teste grátis</a>
+            <p class="plan__limits">3 números (adicional R$ 79/mês) · 100.000 envios/mês · modelos sem limite da Velora · 200.000 contatos · histórico de 24 meses</p>
+            <a class="btn btn--ghost plan__cta" href="%VITE_SIGNUP_URL%" data-plan-cta="gestao" data-cta>Começar teste grátis</a>
           </li>
         </ul>
         <div class="plans__custom">
@@ -579,10 +623,10 @@
             <h3 class="plans__custom-name">Sob medida</h3>
             <p>Chatbots e fluxos, Velora AI e copiloto, integrações e API, agenda e canais de e-mail e SMS, liberados conforme contrato. Limites definidos em contrato.</p>
           </div>
-          <p class="plans__custom-price">A partir de <b>R$ 1.990</b>/mês<small>Implantação opcional a partir de R$ 1.500</small></p>
+          <p class="plans__custom-price">A partir de <b>R$ 1.990</b>/mês<small>Cobrança mensal · implantação opcional a partir de R$ 1.500</small></p>
           <a class="btn btn--ghost plans__custom-cta" href="%VITE_CONTACT_URL%" target="_blank" rel="noopener">Fale com a gente</a>
         </div>
-        <p class="plans__note">Pacotes extras de 10.000 envios: R$ 49 (R$ 39 no Gestão). As tarifas de mensagem do WhatsApp são cobradas pela Meta diretamente na sua conta, sem acréscimo da Velora. O plano inclui os envios mensais indicados; pacotes extras podem ser comprados quando precisar.</p>
+        <p class="plans__note">No plano anual, os 12 meses são cobrados em uma fatura só, paga por Pix ou cartão. Pacotes extras, com o mesmo preço em todos os planos: usuário adicional R$ 49/mês, número de WhatsApp adicional R$ 79/mês, mais 25 modelos ativos R$ 29/mês, mais 10.000 contatos R$ 39/mês e mais 10.000 envios R$ 49 (válidos no mês). As tarifas de mensagem do WhatsApp são cobradas pela Meta diretamente na sua conta, sem acréscimo da Velora.</p>
       </div>
     </section>
 
@@ -600,7 +644,7 @@
           </div>
           <div class="t-acc" data-open="false">
             <h3><button class="t-acc-head" aria-expanded="false" aria-controls="faq-2" id="faq-2-h">Como funciona o teste grátis de 7 dias?<span class="t-acc-chevron"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5L8 10.5L12 6.5"/></svg></span></button></h3>
-            <div class="t-acc-panel" id="faq-2" role="region" aria-labelledby="faq-2-h"><div class="t-acc-panel-inner"><p>Não pede cartão de crédito. No cadastro você informa só o nome da empresa, seu nome e seu e-mail, e define a senha por um link que chega no e-mail. São 7 dias com os recursos do plano Atendimento e um limite de envios para teste: 1 campanha por dia, até 100 destinatários por dia e 500 envios no total.</p><p>Avisamos 2 dias antes de o teste acabar. Se você não contratar, a conta fica em modo somente leitura por 30 dias: você vê tudo, mas não envia nem responde. Depois disso a assinatura é encerrada, sem apagar seus dados. Para contratar, fale com a gente pelo WhatsApp <a href="%VITE_CONTACT_URL%" target="_blank" rel="noopener">(31) 99173-2236</a>.</p></div></div>
+            <div class="t-acc-panel" id="faq-2" role="region" aria-labelledby="faq-2-h"><div class="t-acc-panel-inner"><p>Não pede cartão de crédito. No cadastro você informa só o nome da empresa, seu nome e seu e-mail, e define a senha por um link que chega no e-mail. São 7 dias com os recursos do plano Atendimento e um limite de envios para teste: 1 campanha por dia, até 100 destinatários por dia e 500 envios no total.</p><p>Avisamos 2 dias antes de o teste acabar. Se você não contratar, a conta fica em modo somente leitura por 30 dias: você vê tudo, mas não envia nem responde. Depois disso a assinatura é encerrada, sem apagar seus dados.</p><p>Para contratar, o responsável pela conta escolhe o plano e a cobrança, mensal ou anual, na página Meu plano, e paga a fatura por Pix ou cartão sem sair da Velora. Se preferir, fale com a gente pelo WhatsApp <a href="%VITE_CONTACT_URL%" target="_blank" rel="noopener">(31) 99173-2236</a>.</p></div></div>
           </div>
           <div class="t-acc" data-open="false">
             <h3><button class="t-acc-head" aria-expanded="false" aria-controls="faq-3" id="faq-3-h">Posso usar o número que já tenho?<span class="t-acc-chevron"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5L8 10.5L12 6.5"/></svg></span></button></h3>
@@ -608,7 +652,7 @@
           </div>
           <div class="t-acc" data-open="false">
             <h3><button class="t-acc-head" aria-expanded="false" aria-controls="faq-4" id="faq-4-h">Quantas pessoas da equipe podem usar?<span class="t-acc-chevron"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5L8 10.5L12 6.5"/></svg></span></button></h3>
-            <div class="t-acc-panel" id="faq-4" role="region" aria-labelledby="faq-4-h"><div class="t-acc-panel-inner"><p>Depende do plano: o Campanhas inclui 2 usuários, o Atendimento 5 e o Gestão 10. Cada usuário adicional custa R$ 49, R$ 69 ou R$ 79 por mês, conforme o plano. No Sob medida, o número é definido em contrato.</p></div></div>
+            <div class="t-acc-panel" id="faq-4" role="region" aria-labelledby="faq-4-h"><div class="t-acc-panel-inner"><p>Depende do plano: o Campanhas inclui 2 usuários, o Atendimento 5 e o Gestão 10. Cada usuário adicional custa R$ 49 por mês, em qualquer plano. No Sob medida, o número é definido em contrato.</p></div></div>
           </div>
           <div class="t-acc" data-open="false">
             <h3><button class="t-acc-head" aria-expanded="false" aria-controls="faq-5" id="faq-5-h">O copiloto de IA responde sozinho para o cliente?<span class="t-acc-chevron"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5L8 10.5L12 6.5"/></svg></span></button></h3>
@@ -619,12 +663,16 @@
             <div class="t-acc-panel" id="faq-6" role="region" aria-labelledby="faq-6-h"><div class="t-acc-panel-inner"><p>Na Velora, nada além do plano. Cada plano inclui envios mensais (10.000, 30.000 ou 100.000) e, se precisar de mais, você compra pacotes extras na página Meu plano. Envios com erro ou cancelados voltam para o saldo. Se o saldo acabar, a campanha pausa até você comprar um pacote ou o mês virar.</p><p>As tarifas de mensagem do WhatsApp são cobradas pela Meta diretamente na sua conta da Meta, sem acréscimo da Velora.</p></div></div>
           </div>
           <div class="t-acc" data-open="false">
+            <h3><button class="t-acc-head" aria-expanded="false" aria-controls="faq-9" id="faq-9-h">Qual a diferença entre pagar por mês e por ano?<span class="t-acc-chevron"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5L8 10.5L12 6.5"/></svg></span></button></h3>
+            <div class="t-acc-panel" id="faq-9" role="region" aria-labelledby="faq-9-h"><div class="t-acc-panel-inner"><p>No anual você paga 10 meses e usa 12: R$ 1.968 por ano no Campanhas, R$ 4.464 no Atendimento e R$ 7.968 no Gestão, em uma cobrança só. O mensal é cobrado mês a mês, sem fidelidade. O plano Sob medida é só mensal.</p><p>Você escolhe e troca a forma de cobrança na página Meu plano. Durante o teste grátis, a troca vale na hora. Com a assinatura ativa, ela vale na próxima renovação, sem custo extra.</p></div></div>
+          </div>
+          <div class="t-acc" data-open="false">
             <h3><button class="t-acc-head" aria-expanded="false" aria-controls="faq-7" id="faq-7-h">Posso cancelar quando quiser?<span class="t-acc-chevron"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5L8 10.5L12 6.5"/></svg></span></button></h3>
-            <div class="t-acc-panel" id="faq-7" role="region" aria-labelledby="faq-7-h"><div class="t-acc-panel-inner"><p>Sim. O responsável pela conta cancela pela página Meu plano quando quiser, sem multa no plano mensal. A conta segue funcionando até o fim do período já pago, e dá para desistir do cancelamento antes dessa data. Depois de cancelada, seus dados continuam guardados. [PREENCHER: regra de reembolso do plano anual]</p></div></div>
+            <div class="t-acc-panel" id="faq-7" role="region" aria-labelledby="faq-7-h"><div class="t-acc-panel-inner"><p>Sim. O responsável pela conta cancela pela página Meu plano quando quiser, sem multa no plano mensal. A conta segue funcionando até o fim do período já pago, e dá para desistir do cancelamento antes dessa data. No plano anual, o cancelamento também vale no fim dos 12 meses já pagos. Depois de cancelada, seus dados continuam guardados.</p></div></div>
           </div>
           <div class="t-acc" data-open="false">
             <h3><button class="t-acc-head" aria-expanded="false" aria-controls="faq-8" id="faq-8-h">Como meus dados e os dos meus clientes são protegidos?<span class="t-acc-chevron"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5L8 10.5L12 6.5"/></svg></span></button></h3>
-            <div class="t-acc-panel" id="faq-8" role="region" aria-labelledby="faq-8-h"><div class="t-acc-panel-inner"><p>Os dados de cada empresa ficam isolados no banco de dados. O acesso à sua conta da Meta é guardado cifrado, com uma chave própria para cada empresa. As senhas são guardadas de forma irreversível, e há limite de tentativas de login. Quem pediu para não receber mensagens entra na lista de bloqueio, conferida a cada envio. Todo acesso do suporte à sua conta fica registrado. [PREENCHER: onde os dados ficam armazenados]</p></div></div>
+            <div class="t-acc-panel" id="faq-8" role="region" aria-labelledby="faq-8-h"><div class="t-acc-panel-inner"><p>Os dados de cada empresa ficam isolados no banco de dados. O acesso à sua conta da Meta é guardado cifrado, com uma chave própria para cada empresa. As senhas são guardadas de forma irreversível, e há limite de tentativas de login. Quem pediu para não receber mensagens entra na lista de bloqueio, conferida a cada envio. Todo acesso do suporte à sua conta fica registrado.</p></div></div>
           </div>
         </div>
       </div>

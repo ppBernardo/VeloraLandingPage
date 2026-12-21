@@ -1,8 +1,8 @@
 # Política de Privacidade da Velora
 
-Última atualização: [PREENCHER: data de publicação]
+Última atualização: 21 de dezembro de 2026
 
-Esta Política explica como Lucas C Gheno Desenvolvimento de Software LTDA, CNPJ 68.933.849/0001-51, com sede em [PREENCHER: endereço completo] ("Velora", "nós"), trata dados pessoais no site e na plataforma Velora, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, "LGPD") e o Marco Civil da Internet (Lei nº 12.965/2014).
+Esta Política explica como Lucas C Gheno Desenvolvimento de Software LTDA, CNPJ 68.933.849/0001-51 ("Velora", "nós"), trata dados pessoais no site e na plataforma Velora, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, "LGPD") e o Marco Civil da Internet (Lei nº 12.965/2014). A Velora opera de forma 100% on-line, sem sede física aberta ao público, e atende pelos canais de contato informados nesta Política.
 
 ## 1. Nosso papel em cada tipo de dado
 
@@ -29,7 +29,7 @@ A Velora trata dados em dois papéis diferentes:
 
 ### 2.3 Visitantes do site
 
-- [PREENCHER: se houver ferramenta de medição, por exemplo "dados de navegação coletados pelo Google Analytics / Plausible", ou "O site não usa cookies de medição nem de publicidade."]
+- Registros técnicos de acesso gerados pela hospedagem do site (como endereço IP, navegador e página acessada), usados para segurança e funcionamento. O site não usa cookies nem ferramentas de medição ou de publicidade.
 
 ## 3. Para que usamos e com qual base legal
 
@@ -46,7 +46,7 @@ A Velora trata dados em dois papéis diferentes:
 
 ## 4. Inteligência artificial
 
-Em planos com recursos de IA (sugestão de resposta, chatbots com IA e análise de conversas), trechos das conversas e dados de contexto são enviados a provedores de inteligência artificial para gerar a resposta. Hoje a plataforma pode usar OpenAI, Anthropic e Google (Gemini), conforme a configuração. Esses provedores recebem apenas o necessário para cada resposta e atuam como suboperadores. [PREENCHER/CONFIRMAR: condições contratuais de cada provedor quanto a retenção e uso dos dados para treinamento.]
+Em planos com recursos de IA (sugestão de resposta, chatbots com IA e análise de conversas), trechos das conversas e dados de contexto são enviados a provedores de inteligência artificial para gerar a resposta. Hoje a plataforma pode usar OpenAI, Anthropic e Google (Gemini), conforme a configuração. Esses provedores recebem apenas o necessário para cada resposta e atuam como suboperadores. A Velora usa esses provedores pelas suas APIs comerciais, cujas condições preveem que os dados enviados não são usados para treinar os modelos. Os provedores podem guardar esses dados por tempo limitado para segurança e prevenção de abuso, conforme as próprias políticas.
 
 A empresa cliente decide se usa esses recursos.
 
@@ -56,21 +56,21 @@ Não vendemos dados pessoais. Compartilhamos apenas o necessário com:
 
 - **Meta (WhatsApp Business):** para enviar e receber mensagens pela API oficial, na conta Business da própria empresa cliente. A Meta trata esses dados também segundo as próprias políticas.
 - **Provedores de IA:** OpenAI, Anthropic e Google, conforme a seção 4.
-- **Hospedagem e infraestrutura:** [PREENCHER: provedor de servidor e banco de dados e país].
+- **Hospedagem e infraestrutura:** provedores de nuvem que hospedam o site, a plataforma e o banco de dados, como a Vercel, que hospeda o site.
 - **E-mail:** servidores de e-mail usados para enviar avisos da conta e, quando a empresa cliente configura, os servidores de e-mail dela.
 - **Notificações e integrações:** Google (Firebase, para notificações no aplicativo, e Google Agenda, quando a empresa conecta), e outros sistemas que a própria empresa cliente integrar.
-- **Cobrança:** [PREENCHER: meio de pagamento ou banco, quando houver].
+- **Cobrança:** AbacatePay, que processa os pagamentos por Pix e cartão de crédito feitos na plataforma. Os dados do cartão são informados diretamente no ambiente do processador de pagamento e não ficam guardados pela Velora.
 - **Autoridades:** quando a lei ou uma ordem judicial exigir.
 
 ## 6. Transferência internacional
 
-Alguns provedores (como Meta, OpenAI, Anthropic e Google) podem tratar dados fora do Brasil. Essas transferências se apoiam nas hipóteses do art. 33 da LGPD, como cláusulas contratuais com os provedores. [PREENCHER: informar se a hospedagem principal fica no Brasil.]
+Alguns provedores (como Meta, OpenAI, Anthropic e Google) podem tratar dados fora do Brasil. Essas transferências se apoiam nas hipóteses do art. 33 da LGPD, como cláusulas contratuais com os provedores. Parte da infraestrutura de hospedagem também pode ficar fora do Brasil, nas mesmas condições.
 
 ## 7. Por quanto tempo guardamos
 
 - **Conta ativa:** enquanto a assinatura existir.
 - **Fim do teste sem contratação:** a conta fica em modo somente leitura por 30 dias e depois é cancelada.
-- **Após o cancelamento:** os dados ficam guardados por [PREENCHER: prazo, sugestão de 90 dias] para reativação ou para a empresa pedir uma cópia, e depois são excluídos.
+- **Após o cancelamento:** os dados ficam guardados por 30 dias para reativação ou para a empresa pedir uma cópia, e depois são excluídos, salvo o que a lei obrigar a manter (como os registros de acesso e os dados fiscais e de cobrança abaixo).
 - **Registros de acesso:** no mínimo 6 meses, conforme o Marco Civil da Internet.
 - **Dados fiscais e de cobrança:** pelo prazo exigido pela legislação fiscal (em geral 5 anos).
 - **Controle antifraude do teste:** o e-mail usado no teste é guardado pelo tempo necessário para impedir novos testes repetidos.
@@ -90,19 +90,19 @@ Nenhum sistema é totalmente imune a incidentes. Se ocorrer um incidente de segu
 ## 9. Cookies
 
 A plataforma usa cookies essenciais para manter você conectado com segurança. Eles não servem para publicidade.
-[PREENCHER: no site, listar ferramentas de medição ou publicidade, se houver. Se não houver: "O site não usa cookies de medição nem de publicidade."]
+O site não usa cookies nem ferramentas de medição ou de publicidade.
 
 ## 10. Seus direitos
 
 Pelo art. 18 da LGPD, você pode pedir: confirmação de que tratamos seus dados, acesso, correção, anonimização, bloqueio ou eliminação de dados desnecessários, portabilidade, informação sobre compartilhamento, revogação do consentimento e revisão de decisões automatizadas.
 
-Para isso, escreva para o encarregado (seção 11). Responderemos em até 15 dias. Se você é contato de uma empresa cliente, encaminharemos o pedido a ela, que é a controladora.
+Para isso, escreva para o canal de atendimento ao titular (seção 11). Responderemos em até 15 dias. Se você é contato de uma empresa cliente, encaminharemos o pedido a ela, que é a controladora.
 
 Você também pode reclamar à ANPD (www.gov.br/anpd).
 
-## 11. Encarregado de dados (DPO)
+## 11. Atendimento ao titular e encarregado de dados
 
-[PREENCHER: nome do encarregado] · [PREENCHER: e-mail do encarregado]
+Para falar com a Velora sobre dados pessoais e exercer os seus direitos, use o canal de atendimento ao titular: [contato@izcode.com.br](mailto:contato@izcode.com.br). Como agente de tratamento de pequeno porte, a Velora mantém esse canal de comunicação conforme a Resolução CD/ANPD nº 2/2022.
 
 ## 12. Crianças e adolescentes
 

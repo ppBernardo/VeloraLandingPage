@@ -1,8 +1,8 @@
 # Termos de Uso da Velora
 
-Última atualização: [PREENCHER: data de publicação]
+Última atualização: 21 de dezembro de 2026
 
-Estes Termos de Uso regulam o acesso e o uso da plataforma Velora, oferecida por Lucas C Gheno Desenvolvimento de Software LTDA, inscrita no CNPJ sob o nº 68.933.849/0001-51, com sede em [PREENCHER: endereço completo] ("Velora", "nós").
+Estes Termos de Uso regulam o acesso e o uso da plataforma Velora, oferecida por Lucas C Gheno Desenvolvimento de Software LTDA, inscrita no CNPJ sob o nº 68.933.849/0001-51 ("Velora", "nós"). A Velora opera de forma 100% on-line, sem sede física aberta ao público, e atende pelos canais de contato informados nestes Termos.
 
 Ao criar uma conta, iniciar o teste grátis ou usar a plataforma, a empresa contratante ("Cliente") e as pessoas que ela cadastra ("Usuários") declaram que leram e aceitam estes Termos e a [Política de Privacidade](/privacidade). Quem aceita em nome de uma empresa declara ter poderes para isso.
 
@@ -88,17 +88,17 @@ e) revender ou sublicenciar o acesso sem autorização por escrito.
 
 9.1. A Velora se esforça para manter a plataforma disponível de forma contínua, mas não garante funcionamento ininterrupto ou livre de erros. Podem ocorrer manutenções, preferencialmente avisadas com antecedência.
 
-9.2. Suporte: pelo e-mail [contato@izcode.com.br](mailto:contato@izcode.com.br) e pelo WhatsApp [(31) 99173-2236](https://wa.me/5531991732236). [PREENCHER: horário de atendimento]
+9.2. Suporte: pelo e-mail [contato@izcode.com.br](mailto:contato@izcode.com.br) e pelo WhatsApp [(31) 99173-2236](https://wa.me/5531991732236), em horário comercial, de segunda a sexta-feira (exceto feriados nacionais), no horário de Brasília.
 
 ## 10. Cancelamento
 
-10.1. O dono da conta pode cancelar a assinatura a qualquer momento, pela área "Meu plano". Não há multa nem fidelidade no plano mensal.
+10.1. O dono da conta pode cancelar a assinatura a qualquer momento, pela área "Meu plano". Não há multa nem fidelidade, nem no plano mensal nem no anual.
 
-10.2. O cancelamento vale no fim do período já pago. Até lá a conta funciona normalmente e o cancelamento pode ser desfeito.
+10.2. O cancelamento vale no fim do período já pago: no plano mensal, no fim do mês em curso; no plano anual, no fim dos 12 (doze) meses contratados. Até lá a conta funciona normalmente e o cancelamento pode ser desfeito.
 
-10.3. Valores já pagos não são devolvidos, salvo previsão legal. [PREENCHER: regra de reembolso do plano anual, se houver]
+10.3. Valores já pagos não são devolvidos, salvo previsão legal. Isso vale também para o plano anual: como a Velora oferece o teste grátis de 7 (sete) dias para o Cliente avaliar a plataforma antes de contratar, não há reembolso, integral ou proporcional, depois do início da assinatura.
 
-10.4. Após o cancelamento, os dados ficam guardados por [PREENCHER: prazo de retenção, sugestão de 90 dias] para eventual reativação ou para o Cliente pedir uma cópia, e depois são excluídos, salvo o que a lei obrigar a manter.
+10.4. Após o cancelamento, os dados ficam guardados por 30 (trinta) dias para eventual reativação ou para o Cliente pedir uma cópia, e depois são excluídos, salvo o que a lei obrigar a manter, como registros fiscais e contábeis e os registros de acesso exigidos pelo Marco Civil da Internet.
 
 10.5. A Velora pode encerrar o contrato em caso de violação destes Termos ou de inadimplência, conforme a seção 4.5.
 
@@ -122,8 +122,8 @@ e) revender ou sublicenciar o acesso sem autorização por escrito.
 
 14.1. Estes Termos seguem as leis brasileiras, incluindo o Marco Civil da Internet (Lei nº 12.965/2014) e a LGPD.
 
-14.2. Fica eleito o foro da comarca de [PREENCHER: cidade/UF], salvo quando a lei garantir outro foro.
+14.2. Fica eleito o foro da comarca de Toledo/PR, salvo quando a lei garantir outro foro.
 
 ## 15. Contato
 
-Lucas C Gheno Desenvolvimento de Software LTDA · CNPJ 68.933.849/0001-51 · [PREENCHER: endereço] · [contato@izcode.com.br](mailto:contato@izcode.com.br) · WhatsApp [(31) 99173-2236](https://wa.me/5531991732236)
+Lucas C Gheno Desenvolvimento de Software LTDA · CNPJ 68.933.849/0001-51 · Atendimento 100% on-line · [contato@izcode.com.br](mailto:contato@izcode.com.br) · WhatsApp [(31) 99173-2236](https://wa.me/5531991732236)
